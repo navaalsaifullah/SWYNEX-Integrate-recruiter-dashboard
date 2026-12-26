@@ -1,0 +1,18 @@
+{
+  "note": "Synthetic filter and review cases for validating the recruiter dashboard.",
+  "filters": [
+    { "name": "Pending status chip", "params": { "status": "pending" }, "expected_count": 10 },
+    { "name": "Open status chip", "params": { "status": "open" }, "expected_count": 9 },
+    { "name": "Closed status chip", "params": { "status": "closed" }, "expected_count": 5 },
+    { "name": "Needs review queue", "params": { "queue": "needs_review" }, "expected_count": 12 },
+    { "name": "Read-only viewer queue", "params": { "queue": "read_only" }, "expected_count": 9 },
+    { "name": "Combined filter", "params": { "status": "open", "reviewer_role": "recruiter" }, "expected_count": 6 },
+    { "name": "No-match search", "params": { "search": "APPLICATION-9999" }, "expected_count": 0 }
+  ],
+  "review_checks": [
+    { "id": "APPLICATION-0001", "actor_role": "recruiter", "to_state": "under_review", "reason": "Review started", "expected": "ALLOWED" },
+    { "id": "APPLICATION-0002", "actor_role": "viewer", "to_state": "under_review", "reason": "Read-only test", "expected": "UNAUTHORIZED_ROLE" },
+    { "id": "APPLICATION-0001", "actor_role": "recruiter", "to_state": "rejected", "reason": "", "expected": "REASON_REQUIRED" },
+    { "id": "APPLICATION-0004", "actor_role": "recruiter", "to_state": "hired", "reason": "", "expected": "TERMINAL_STATE" }
+  ]
+}

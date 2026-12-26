@@ -1,0 +1,12 @@
+{
+    "generated_at": "2026-12-26T15:18:38Z",
+    "is_synthetic": true,
+    "summary": {
+        "total": 24,
+        "pending": 10,
+        "open": 9,
+        "closed": 5,
+        "needs_review": 12,
+        "read_only": 9
+    }
+}

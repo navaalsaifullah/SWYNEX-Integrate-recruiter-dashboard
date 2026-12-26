@@ -1,0 +1,58 @@
+{
+    "generated_at": "2026-12-26T15:18:38Z",
+    "php_version": "8.6.0",
+    "db_version": "10.4.32-MariaDB",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "results": [
+        {
+            "test_id": "T01",
+            "test_case": "Normal input",
+            "expected": "Dashboard loads 24 records with pending=10, open=9, closed=5, and needs_review=12.",
+            "observed": "total=24; pending=10; open=9; closed=5; needs_review=12",
+            "pass_fail": "PASS",
+            "evidence": "DashboardService::getSummaryCounts() + getApplications() filters"
+        },
+        {
+            "test_id": "T02",
+            "test_case": "Missing or empty input",
+            "expected": "Unknown search returns 0 rows, unknown ID returns null, blank review fields return MISSING_INPUT, blank reject reason returns REASON_REQUIRED.",
+            "observed": "empty_search=0; missing_id=null; blank_move=MISSING_INPUT; blank_reject=REASON_REQUIRED",
+            "pass_fail": "PASS",
+            "evidence": "Empty states and missing-reason guards handled without errors"
+        },
+        {
+            "test_id": "T03",
+            "test_case": "Constraint violation",
+            "expected": "Read-only viewer is denied (UNAUTHORIZED_ROLE), closed record rejects move (TERMINAL_STATE), stage skip rejected (INVALID_TRANSITION).",
+            "observed": "viewer=UNAUTHORIZED_ROLE; terminal=TERMINAL_STATE; skip=INVALID_TRANSITION",
+            "pass_fail": "PASS",
+            "evidence": "Checked APPLICATION-0002, APPLICATION-0004, and APPLICATION-0001 via WorkflowEngine::evaluate()"
+        },
+        {
+            "test_id": "T04",
+            "test_case": "Combined filters and read-only queue",
+            "expected": "status=open + reviewer_role=recruiter returns 6 rows; read_only queue returns 9 rows.",
+            "observed": "open_recruiter=6; read_only=9",
+            "pass_fail": "PASS",
+            "evidence": "Matches practice-data.csv row counts"
+        },
+        {
+            "test_id": "T05",
+            "test_case": "Sorting and prev/next navigation",
+            "expected": "id_desc starts with APPLICATION-0024; neighbors of APPLICATION-0002 are 0001 and 0003.",
+            "observed": "first_desc=APPLICATION-0024; prev=APPLICATION-0001; next=APPLICATION-0003; pos=2/24",
+            "pass_fail": "PASS",
+            "evidence": "DashboardService::getApplications(sort=id_desc) + getNeighbors()"
+        },
+        {
+            "test_id": "T06",
+            "test_case": "Recruiter review action and audit log",
+            "expected": "Recruiter moves APPLICATION-0001 submitted->under_review and writes 1 audit row.",
+            "observed": "ok=true; state:submitted->under_review; audit:24->25 (restored)",
+            "pass_fail": "PASS",
+            "evidence": "WorkflowEngine::transition() verified then restored"
+        }
+    ]
+}

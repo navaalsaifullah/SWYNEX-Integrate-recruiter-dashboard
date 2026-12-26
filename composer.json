@@ -1,0 +1,19 @@
+{
+    "name": "swynex/integrate-recruiter-dashboard",
+    "description": "Recruiter dashboard with status filters and review screen in PHP 8.6 and MySQL",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.6",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-session": "*"
+    },
+    "scripts": {
+        "setup": "php scripts/setup_db.php",
+        "validate": "php scripts/run_validation.php",
+        "serve": "php -S 127.0.0.1:8002 -t public"
+    }
+}
